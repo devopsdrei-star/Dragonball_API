@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dragon Ball Search</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+        
+        <div class="api-title">
+             <img src="https://www.pngall.com/wp-content/uploads/15/Dragon-Ball-Logo-PNG-Images.png" alt="Dragon Ball Logo" class="api-logo" />
+          <!-- <div class="api-title-text">The Dragon Ball API</div> -->
+        </div>
+      <h1>The Dragon Ball API</h1>
+      <p class="lede">Type a name to fetch characters from the Dragon Ball API. Cards show portrait, ki, race, affiliation, and more.</p>
+      <div class="search">
+        <input id="search-input" type="search" placeholder="Search by name (e.g., Goku, Vegeta)" aria-label="Search characters" />
+        <button id="search-btn" type="button">Search</button>
+      </div>
+      <p class="meta" id="status-text">Ready.</p>
+    </div>
+  </header>
+
+  <main class="content">
+    <section id="results" class="grid" aria-live="polite" aria-busy="false"></section>
+  </main>
+
+  <template id="card-template">
+    <article class="card">
+      <div class="card__media">
+        <img class="card__img" alt="" loading="lazy" />
+      </div>
+      <div class="card__body">
+        <h2 class="card__title"></h2>
+        <p class="card__meta"></p>
+        <dl class="card__stats">
+          <div class="stat">
+            <dt>Ki</dt>
+            <dd>
+              <div class="stat-line">
+                <span class="stat-value stat-ki"></span>
+                <div class="stat-bar"><span class="stat-bar-fill stat-ki-fill"></span></div>
+              </div>
+            </dd>
+          </div>
+          <div class="stat">
+            <dt>Max Ki</dt>
+            <dd>
+              <div class="stat-line">
+                <span class="stat-value stat-max-ki"></span>
+                <div class="stat-bar"><span class="stat-bar-fill stat-max-ki-fill"></span></div>
+              </div>
+            </dd>
+          </div>
+          <div class="stat">
+            <dt>Gender</dt><dd class="stat-gender"></dd>
+          </div>
+          <div class="stat">
+            <dt>Affiliation</dt><dd class="stat-affiliation"></dd>
+          </div>
+          <div class="stat">
+            <dt>Origin</dt><dd class="stat-origin"></dd>
+          </div>
+        </dl>
+        <div class="card__desc-wrap">
+          <p class="card__desc"></p>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
